@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Tableau de bord</title>
+</head>
+<body>
+    <div>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">
+                <i class="fas fa-tachometer-alt me-2 text-primary"></i>
+                Tableau de bord
+            </h1>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Total Patients
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${totalPatients}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Total Médecins
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${totalDoctors}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-user-md fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Total Rendez-vous
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${totalAppointments}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-calendar-alt fa-2x text-info"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    Aujourd'hui
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${todayAppointments}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-calendar-day fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-plus-circle me-2"></i>
+                            Actions Rapides
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <a href="/patients/new" class="btn btn-primary btn-block w-100">
+                                    <i class="fas fa-user-plus me-2"></i>
+                                    Nouveau Patient
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="/doctors/new" class="btn btn-success btn-block w-100">
+                                    <i class="fas fa-user-md me-2"></i>
+                                    Nouveau Médecin
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="/appointments/new" class="btn btn-info btn-block w-100">
+                                    <i class="fas fa-calendar-plus me-2"></i>
+                                    Nouveau RDV
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="/reports" class="btn btn-warning btn-block w-100">
+                                    <i class="fas fa-chart-bar me-2"></i>
+                                    Voir Rapports
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Informations Système
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center">
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-hospital-alt fa-3x mb-3"></i><br>
+                                Gestionnaire de Rendez-vous Hospitaliers
+                            </h5>
+                            <p class="text-muted">
+                                Système de gestion des rendez-vous médicaux permettant la gestion complète 
+                                des patients, médecins et plannings.
+                            </p>
+                            <div class="row text-center mt-4">
+                                <div class="col-4">
+                                    <i class="fas fa-shield-alt text-success fa-2x"></i>
+                                    <p class="small mt-2">Sécurisé</p>
+                                </div>
+                                <div class="col-4">
+                                    <i class="fas fa-clock text-info fa-2x"></i>
+                                    <p class="small mt-2">Temps réel</p>
+                                </div>
+                                <div class="col-4">
+                                    <i class="fas fa-mobile-alt text-warning fa-2x"></i>
+                                    <p class="small mt-2">Responsive</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

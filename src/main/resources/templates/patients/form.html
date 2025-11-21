@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::div})}">
+<head>
+    <title th:text="${patient.id != null ? 'Modifier Patient' : 'Nouveau Patient'}">Patient</title>
+</head>
+<body>
+    <div>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">
+                <i class="fas fa-user-plus me-2 text-primary"></i>
+                <span th:text="${patient.id != null ? 'Modifier Patient' : 'Nouveau Patient'}"></span>
+            </h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+                <a href="/patients" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Retour à la liste
+                </a>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user-edit me-2"></i>
+                            Informations du Patient
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="${patient.id != null ? '/patients/' + patient.id : '/patients'}" 
+                              th:object="${patient}" method="post">
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="patientId" class="form-label">Identifiant Patient</label>
+                                    <input type="text" class="form-control" id="patientId" 
+                                           th:field="*{patientId}" 
+                                           th:readonly="${patient.id != null}"
+                                           placeholder="Laissez vide pour génération automatique">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('patientId')}" 
+                                         th:errors="*{patientId}"></div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Nom Complet *</label>
+                                    <input type="text" class="form-control" id="name" 
+                                           th:field="*{name}" 
+                                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"
+                                           placeholder="Nom et prénom du patient">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" 
+                                         th:errors="*{name}"></div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="dateOfBirth" class="form-label">Date de Naissance *</label>
+                                    <input type="date" class="form-control" id="dateOfBirth" 
+                                           th:field="*{dateOfBirth}"
+                                           th:classappend="${#fields.hasErrors('dateOfBirth')} ? 'is-invalid' : ''">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('dateOfBirth')}" 
+                                         th:errors="*{dateOfBirth}"></div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="gender" class="form-label">Sexe *</label>
+                                    <select class="form-select" id="gender" 
+                                            th:field="*{gender}"
+                                            th:classappend="${#fields.hasErrors('gender')} ? 'is-invalid' : ''">
+                                        <option value="">Sélectionner le sexe</option>
+                                        <option value="Homme">Homme</option>
+                                        <option value="Femme">Femme</option>
+                                    </select>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('gender')}" 
+                                         th:errors="*{gender}"></div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Téléphone *</label>
+                                    <input type="tel" class="form-control" id="phone" 
+                                           th:field="*{phone}"
+                                           th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid' : ''"
+                                           placeholder="+212 6XX XXX XXX">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('phone')}" 
+                                         th:errors="*{phone}"></div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" 
+                                           th:field="*{email}"
+                                           th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                           placeholder="patient@example.com">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" 
+                                         th:errors="*{email}"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Adresse *</label>
+                                <textarea class="form-control" id="address" rows="3" 
+                                          th:field="*{address}"
+                                          th:classappend="${#fields.hasErrors('address')} ? 'is-invalid' : ''"
+                                          placeholder="Adresse complète du patient"></textarea>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('address')}" 
+                                     th:errors="*{address}"></div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="/patients" class="btn btn-secondary me-md-2">
+                                    <i class="fas fa-times me-2"></i>
+                                    Annuler
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>
+                                    <span th:text="${patient.id != null ? 'Mettre à jour' : 'Enregistrer'}"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

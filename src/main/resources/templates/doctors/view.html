@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Détails du Médecin</title>
+</head>
+<body>
+    <div>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">
+                <i class="fas fa-user-md me-2 text-primary"></i>
+                Détails du Médecin
+            </h1>
+            <div>
+                <a th:href="@{'/doctors/' + ${doctor.id} + '/edit'}" class="btn btn-primary">
+                    <i class="fas fa-edit me-2"></i>Modifier
+                </a>
+                <a href="/doctors" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Retour
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Informations Personnelles
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">ID Médecin</label>
+                                <p class="mb-0 fw-bold" th:text="${doctor.doctorId}">DOC001</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Nom complet</label>
+                                <p class="mb-0 fw-bold" th:text="${doctor.name}">Nom</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Email</label>
+                                <p class="mb-0">
+                                    <i class="fas fa-envelope text-primary me-2"></i>
+                                    <span th:text="${doctor.email}">email@example.com</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Téléphone</label>
+                                <p class="mb-0">
+                                    <i class="fas fa-phone text-primary me-2"></i>
+                                    <span th:text="${doctor.phone}">0600000000</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-stethoscope me-2"></i>
+                            Informations Professionnelles
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Spécialité</label>
+                                <p class="mb-0">
+                                    <span class="badge bg-info" th:text="${doctor.specialization}">Spécialité</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Heures de travail</label>
+                                <p class="mb-0 fw-bold" th:text="${doctor.workingHours}">09:00-17:00</p>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="text-muted small">Jours de travail</label>
+                                <p class="mb-0">
+                                    <span th:each="day, stat : ${doctor.workingDays}" 
+                                          class="badge bg-success me-1" th:text="${day}">Jour</span>
+                                    <span th:if="${#lists.isEmpty(doctor.workingDays)}" class="text-muted">Non renseigné</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-cogs me-2"></i>
+                            Actions
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a th:href="@{'/doctors/' + ${doctor.id} + '/edit'}" class="btn btn-primary">
+                                <i class="fas fa-edit me-2"></i>Modifier
+                            </a>
+                            <a th:href="@{'/appointments/new?doctorId=' + ${doctor.doctorId}}" class="btn btn-success">
+                                <i class="fas fa-calendar-plus me-2"></i>Nouveau RDV
+                            </a>
+                            <form th:action="@{'/doctors/' + ${doctor.id} + '/delete'}" method="post"
+                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce médecin?');">
+                                <button type="submit" class="btn btn-danger w-100">
+                                    <i class="fas fa-trash me-2"></i>Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-id-card me-2"></i>
+                            Identifiant Système
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0 text-muted small" th:text="${doctor.id}">ID</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

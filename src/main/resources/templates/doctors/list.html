@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Médecins</title>
+</head>
+<body>
+    <div>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">
+                <i class="fas fa-user-md me-2 text-primary"></i>
+                Liste des Médecins
+            </h1>
+            <a href="/doctors/new" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Nouveau Médecin
+            </a>
+        </div>
+
+        <!-- Search -->
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <form method="get" action="/doctors" class="row g-3">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="search" 
+                               th:value="${search}" placeholder="Rechercher par nom...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" name="specialization">
+                            <option value="">Toutes les spécialités</option>
+                            <option value="Médecine générale" th:selected="${specialization == 'Médecine générale'}">Médecine générale</option>
+                            <option value="Cardiologie" th:selected="${specialization == 'Cardiologie'}">Cardiologie</option>
+                            <option value="Dermatologie" th:selected="${specialization == 'Dermatologie'}">Dermatologie</option>
+                            <option value="Gynécologie" th:selected="${specialization == 'Gynécologie'}">Gynécologie</option>
+                            <option value="Neurologie" th:selected="${specialization == 'Neurologie'}">Neurologie</option>
+                            <option value="Ophtalmologie" th:selected="${specialization == 'Ophtalmologie'}">Ophtalmologie</option>
+                            <option value="Orthopédie" th:selected="${specialization == 'Orthopédie'}">Orthopédie</option>
+                            <option value="Pédiatrie" th:selected="${specialization == 'Pédiatrie'}">Pédiatrie</option>
+                            <option value="Psychiatrie" th:selected="${specialization == 'Psychiatrie'}">Psychiatrie</option>
+                            <option value="Radiologie" th:selected="${specialization == 'Radiologie'}">Radiologie</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search me-2"></i>Rechercher
+                        </button>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="/doctors" class="btn btn-secondary w-100">
+                            <i class="fas fa-undo me-2"></i>Réinitialiser
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Doctors Table -->
+        <div class="card shadow">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID Médecin</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Spécialité</th>
+                                <th>Horaires</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="doctor : ${doctors}">
+                                <td th:text="${doctor.doctorId}">DOC001</td>
+                                <td>
+                                    <i class="fas fa-user-md text-primary me-2"></i>
+                                    <span th:text="${doctor.name}">Nom</span>
+                                </td>
+                                <td th:text="${doctor.email}">email@example.com</td>
+                                <td th:text="${doctor.phone}">0600000000</td>
+                                <td>
+                                    <span class="badge bg-info" th:text="${doctor.specialization}">Spécialité</span>
+                                </td>
+                                <td th:text="${doctor.workingHours}">09:00-17:00</td>
+                                <td class="text-center">
+                                    <a th:href="@{'/doctors/' + ${doctor.id}}" class="btn btn-sm btn-outline-info" title="Voir">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a th:href="@{'/doctors/' + ${doctor.id} + '/edit'}" class="btn btn-sm btn-outline-primary" title="Modifier">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form th:action="@{'/doctors/' + ${doctor.id} + '/delete'}" method="post" style="display: inline;"
+                                          onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce médecin?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(doctors)}">
+                                <td colspan="7" class="text-center text-muted py-4">
+                                    <i class="fas fa-inbox fa-3x mb-3"></i>
+                                    <p>Aucun médecin trouvé</p>
+                                    <a href="/doctors/new" class="btn btn-primary">
+                                        <i class="fas fa-plus me-2"></i>Ajouter un médecin
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

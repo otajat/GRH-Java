@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Détails du Rendez-vous</title>
+</head>
+<body>
+    <div>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">
+                <i class="fas fa-calendar-alt me-2 text-primary"></i>
+                Détails du Rendez-vous
+            </h1>
+            <div>
+                <a th:href="@{'/appointments/' + ${appointment.id} + '/edit'}" class="btn btn-primary">
+                    <i class="fas fa-edit me-2"></i>Modifier
+                </a>
+                <a href="/appointments" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Retour
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Informations du Rendez-vous
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">ID Rendez-vous</label>
+                                <p class="mb-0 fw-bold" th:text="${appointment.appointmentId}">APT001</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Statut</label>
+                                <p class="mb-0">
+                                    <span class="badge" 
+                                          th:classappend="${appointment.status == 'Confirmé' ? 'bg-success' : 
+                                                          (appointment.status == 'Annulé' ? 'bg-danger' : 
+                                                          (appointment.status == 'Terminé' ? 'bg-secondary' : 'bg-warning'))}"
+                                          th:text="${appointment.status}">Statut</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Date</label>
+                                <p class="mb-0">
+                                    <i class="fas fa-calendar text-primary me-2"></i>
+                                    <span th:text="${#temporals.format(appointment.date, 'dd MMMM yyyy')}">01 Janvier 2025</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Heure</label>
+                                <p class="mb-0">
+                                    <i class="fas fa-clock text-primary me-2"></i>
+                                    <span th:text="${appointment.time}">09:00</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-users me-2"></i>
+                            Patient et Médecin
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Patient</label>
+                                <p class="mb-0">
+                                    <i class="fas fa-user text-info me-2"></i>
+                                    <span th:text="${appointment.patientName ?: appointment.patientId}">Patient</span>
+                                </p>
+                                <small class="text-muted" th:text="'ID: ' + ${appointment.patientId}"></small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Médecin</label>
+                                <p class="mb-0">
+                                    <i class="fas fa-user-md text-success me-2"></i>
+                                    <span th:text="${appointment.doctorName ?: appointment.doctorId}">Médecin</span>
+                                </p>
+                                <small class="text-muted" th:if="${appointment.doctorSpecialization}" th:text="${appointment.doctorSpecialization}"></small>
+                                <br th:if="${appointment.doctorSpecialization}">
+                                <small class="text-muted" th:text="'ID: ' + ${appointment.doctorId}"></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-4" th:if="${appointment.remarks}">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-sticky-note me-2"></i>
+                            Remarques
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0" th:text="${appointment.remarks}">Remarques...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-cogs me-2"></i>
+                            Actions
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a th:href="@{'/appointments/' + ${appointment.id} + '/edit'}" class="btn btn-primary">
+                                <i class="fas fa-edit me-2"></i>Modifier
+                            </a>
+                            <form th:if="${appointment.status != 'Annulé'}" th:action="@{'/appointments/' + ${appointment.id} + '/cancel'}" method="post"
+                                  onsubmit="return confirm('Êtes-vous sûr de vouloir annuler ce rendez-vous?');">
+                                <button type="submit" class="btn btn-warning w-100">
+                                    <i class="fas fa-ban me-2"></i>Annuler RDV
+                                </button>
+                            </form>
+                            <form th:action="@{'/appointments/' + ${appointment.id} + '/delete'}" method="post"
+                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce rendez-vous?');">
+                                <button type="submit" class="btn btn-danger w-100">
+                                    <i class="fas fa-trash me-2"></i>Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-id-card me-2"></i>
+                            Identifiant Système
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0 text-muted small" th:text="${appointment.id}">ID</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

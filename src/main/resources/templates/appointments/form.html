@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::div})}">
+<head>
+    <title th:text="${appointment.id != null ? 'Modifier Rendez-vous' : 'Nouveau Rendez-vous'}">Rendez-vous</title>
+</head>
+<body>
+    <div>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">
+                <i class="fas fa-calendar-plus me-2 text-primary"></i>
+                <span th:text="${appointment.id != null ? 'Modifier Rendez-vous' : 'Nouveau Rendez-vous'}">Rendez-vous</span>
+            </h1>
+            <a href="/appointments" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Retour
+            </a>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-body">
+                <form th:action="${appointment.id != null ? '/appointments/' + appointment.id : '/appointments'}" 
+                      th:object="${appointment}" method="post">
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="appointmentId" class="form-label">ID Rendez-vous <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="appointmentId" th:field="*{appointmentId}" 
+                                   th:classappend="${#fields.hasErrors('appointmentId') ? 'is-invalid' : ''}" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('appointmentId')}" th:errors="*{appointmentId}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="status" class="form-label">Statut <span class="text-danger">*</span></label>
+                            <select class="form-select" id="status" th:field="*{status}"
+                                    th:classappend="${#fields.hasErrors('status') ? 'is-invalid' : ''}" required>
+                                <option value="">-- Sélectionner --</option>
+                                <option value="Planifié">Planifié</option>
+                                <option value="Confirmé">Confirmé</option>
+                                <option value="Terminé">Terminé</option>
+                                <option value="Annulé">Annulé</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="patientId" class="form-label">Patient <span class="text-danger">*</span></label>
+                            <select class="form-select" id="patientId" th:field="*{patientId}"
+                                    th:classappend="${#fields.hasErrors('patientId') ? 'is-invalid' : ''}" required>
+                                <option value="">-- Sélectionner un patient --</option>
+                                <option th:each="patient : ${patients}" 
+                                        th:value="${patient.patientId}" 
+                                        th:text="${patient.name}">Patient</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('patientId')}" th:errors="*{patientId}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="doctorId" class="form-label">Médecin <span class="text-danger">*</span></label>
+                            <select class="form-select" id="doctorId" th:field="*{doctorId}"
+                                    th:classappend="${#fields.hasErrors('doctorId') ? 'is-invalid' : ''}" required>
+                                <option value="">-- Sélectionner un médecin --</option>
+                                <option th:each="doctor : ${doctors}" 
+                                        th:value="${doctor.doctorId}" 
+                                        th:text="${doctor.name + ' - ' + doctor.specialization}">Médecin</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('doctorId')}" th:errors="*{doctorId}"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="date" th:field="*{date}"
+                                   th:classappend="${#fields.hasErrors('date') ? 'is-invalid' : ''}" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="time" class="form-label">Heure <span class="text-danger">*</span></label>
+                            <input type="time" class="form-control" id="time" th:field="*{time}"
+                                   th:classappend="${#fields.hasErrors('time') ? 'is-invalid' : ''}" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('time')}" th:errors="*{time}"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="remarks" class="form-label">Remarques</label>
+                        <textarea class="form-control" id="remarks" th:field="*{remarks}" rows="3"
+                                  placeholder="Notes ou remarques concernant le rendez-vous..."></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/appointments" class="btn btn-secondary">Annuler</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            <span th:text="${appointment.id != null ? 'Mettre à jour' : 'Enregistrer'}">Enregistrer</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::div})}">
+<head>
+    <title th:text="${doctor.id != null ? 'Modifier Médecin' : 'Nouveau Médecin'}">Médecin</title>
+</head>
+<body>
+    <div>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">
+                <i class="fas fa-user-md me-2 text-primary"></i>
+                <span th:text="${doctor.id != null ? 'Modifier Médecin' : 'Nouveau Médecin'}">Médecin</span>
+            </h1>
+            <a href="/doctors" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Retour
+            </a>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-body">
+                <form th:action="${doctor.id != null ? '/doctors/' + doctor.id : '/doctors'}" 
+                      th:object="${doctor}" method="post">
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="doctorId" class="form-label">Identifiant Médecin <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="doctorId" th:field="*{doctorId}" 
+                                   th:classappend="${#fields.hasErrors('doctorId') ? 'is-invalid' : ''}" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('doctorId')}" th:errors="*{doctorId}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Nom complet <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" th:field="*{name}"
+                                   th:classappend="${#fields.hasErrors('name') ? 'is-invalid' : ''}" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" th:field="*{email}"
+                                   th:classappend="${#fields.hasErrors('email') ? 'is-invalid' : ''}" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Téléphone <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="phone" th:field="*{phone}"
+                                   th:classappend="${#fields.hasErrors('phone') ? 'is-invalid' : ''}" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="specialization" class="form-label">Spécialité <span class="text-danger">*</span></label>
+                            <select class="form-select" id="specialization" th:field="*{specialization}"
+                                    th:classappend="${#fields.hasErrors('specialization') ? 'is-invalid' : ''}" required>
+                                <option value="">-- Sélectionner --</option>
+                                <option value="Médecine générale">Médecine générale</option>
+                                <option value="Cardiologie">Cardiologie</option>
+                                <option value="Dermatologie">Dermatologie</option>
+                                <option value="Gynécologie">Gynécologie</option>
+                                <option value="Neurologie">Neurologie</option>
+                                <option value="Ophtalmologie">Ophtalmologie</option>
+                                <option value="Orthopédie">Orthopédie</option>
+                                <option value="Pédiatrie">Pédiatrie</option>
+                                <option value="Psychiatrie">Psychiatrie</option>
+                                <option value="Radiologie">Radiologie</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('specialization')}" th:errors="*{specialization}"></div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="workingHours" class="form-label">Heures de travail <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="workingHours" th:field="*{workingHours}"
+                                   placeholder="Ex: 09:00-17:00"
+                                   th:classappend="${#fields.hasErrors('workingHours') ? 'is-invalid' : ''}" required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('workingHours')}" th:errors="*{workingHours}"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Jours de travail <span class="text-danger">*</span></label>
+                        <div class="row" th:classappend="${#fields.hasErrors('workingDays') ? 'is-invalid' : ''}">
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" th:field="*{workingDays}" value="Lundi" id="lundi">
+                                    <label class="form-check-label" for="lundi">Lundi</label>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" th:field="*{workingDays}" value="Mardi" id="mardi">
+                                    <label class="form-check-label" for="mardi">Mardi</label>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" th:field="*{workingDays}" value="Mercredi" id="mercredi">
+                                    <label class="form-check-label" for="mercredi">Mercredi</label>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" th:field="*{workingDays}" value="Jeudi" id="jeudi">
+                                    <label class="form-check-label" for="jeudi">Jeudi</label>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" th:field="*{workingDays}" value="Vendredi" id="vendredi">
+                                    <label class="form-check-label" for="vendredi">Vendredi</label>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" th:field="*{workingDays}" value="Samedi" id="samedi">
+                                    <label class="form-check-label" for="samedi">Samedi</label>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" th:field="*{workingDays}" value="Dimanche" id="dimanche">
+                                    <label class="form-check-label" for="dimanche">Dimanche</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('workingDays')}" th:errors="*{workingDays}"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/doctors" class="btn btn-secondary">Annuler</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            <span th:text="${doctor.id != null ? 'Mettre à jour' : 'Enregistrer'}">Enregistrer</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

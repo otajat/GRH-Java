@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::div})}">
+<head>
+    <title>Rapports et Statistiques</title>
+</head>
+<body>
+    <div>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">
+                <i class="fas fa-chart-line me-2 text-primary"></i>
+                Rapports et Statistiques
+            </h1>
+            <div>
+                <a href="/appointments" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Retour
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-calendar-day me-2"></i>
+                    Rendez-vous par Jour
+                </h6>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/reports}" method="get" class="row g-3 align-items-end mb-4">
+                    <div class="col-auto">
+                        <label class="text-muted small fw-bold">Choisir une date</label>
+                        <input type="date" class="form-control" name="date" th:value="${selectedDate}">
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search me-1"></i> Afficher
+                        </button>
+                    </div>
+                </form>
+
+                <div class="table-responsive" th:if="${dailyAppointments != null and !dailyAppointments.empty}">
+                    <h5 class="small text-muted text-uppercase fw-bold mb-3">
+                        Résultats pour le <span th:text="${#temporals.format(selectedDate, 'dd MMMM yyyy')}"></span>
+                    </h5>
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Heure</th>
+                                <th>Patient</th>
+                                <th>Médecin</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="appt : ${dailyAppointments}">
+                                <td class="fw-bold text-primary" th:text="${appt.time}">09:00</td>
+                                <td th:text="${appt.patientName}">Patient</td>
+                                <td>
+                                    <span th:text="${appt.doctorName}">Dr. House</span>
+                                    <small class="text-muted d-block" th:text="${appt.doctorSpecialization}">Spécialité</small>
+                                </td>
+                                <td>
+                                    <span class="badge" 
+                                          th:classappend="${appt.status == 'Confirmé' ? 'bg-success' : 
+                                                          (appt.status == 'Annulé' ? 'bg-danger' : 'bg-warning')}"
+                                          th:text="${appt.status}">Statut</span>
+                                </td>
+                                <td>
+                                    <a th:href="@{'/appointments/' + ${appt.id}}" class="btn btn-sm btn-info text-white">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div th:if="${dailyAppointments != null and dailyAppointments.empty}" class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>Aucun rendez-vous trouvé pour cette date.
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-user-md me-2"></i>
+                            Rendez-vous par Médecin
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center" 
+                                th:each="stat : ${doctorStats}">
+                                <span>
+                                    <i class="fas fa-user-circle text-muted me-2"></i>
+                                    <span th:text="${stat.key}">Nom Médecin</span>
+                                </span>
+                                <span class="badge bg-primary rounded-pill" th:text="${stat.value}">0</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Patients Fréquents (30 derniers jours)
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center" 
+                                th:each="patient : ${frequentPatients}">
+                                <span th:text="${patient.key}">Nom Patient</span>
+                                <span class="badge bg-danger rounded-pill" th:text="${patient.value} + ' visites'"></span>
+                            </li>
+                        </ul>
+                        <p th:if="${frequentPatients.empty}" class="text-muted small mt-2 mb-0">
+                            Aucun patient n'a de visites multiples récentes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-success">
+                    <i class="fas fa-clock me-2"></i>
+                    Vérifier Disponibilité
+                </h6>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/reports/availability}" method="get" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="text-muted small">ID Médecin</label>
+                        <input type="text" name="doctorId" class="form-control" th:value="${searchedDoctorId}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="text-muted small">Date</label>
+                        <input type="date" name="checkDate" class="form-control" th:value="${searchedDate}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-check-circle me-2"></i>Vérifier
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-4" th:if="${availableSlots != null}">
+                    <h6 class="small text-uppercase text-muted fw-bold">Créneaux disponibles :</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span th:each="slot : ${availableSlots}" class="badge bg-success p-2" style="font-size: 1em;">
+                            <i class="far fa-clock me-1"></i>
+                            <span th:text="${slot}"></span>
+                        </span>
+                    </div>
+                    <div th:if="${availableSlots.empty}" class="alert alert-warning mt-2">
+                        Aucun créneau disponible pour ce médecin à cette date.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
